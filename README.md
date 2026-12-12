@@ -40,6 +40,10 @@ RSSは共通なので、**各サービスに1回フィードURLを登録すれ�
 - **YouTube Music**: YouTube Studioの「ポッドキャスト」タブ → RSS取り込み（既存のひとり社長ラジオchに紐付け可）
 - 上記に登録すると Podcast Index 系の小さいアプリ（Overcast, Pocket Casts等）にも波及する
 
+## 自動の配信（2026-12-12〜）
+
+YouTube「BtoB社長ラジオ」に新しい回が出ると、このMacの launchd `com.birdy.btob-podcast`（`~/.local/share/btob-podcast/`、説明は同じフォルダの README.md）が15分以内に拾い、下の手順を自動で行って push する。終わると Chatwork「【内部】SNS投稿」に知らせが来る。手で足すのは、YouTubeに出さない回などだけ。手で作業するときは、終わったら必ず push する（上げていない変更があると自動の仕組みは止まる）。
+
 ## エピソード追加手順
 
 YouTubeの回を足すときは、YouTubeの音声を 64kbps・モノラル・-16 LUFS のMP3にして `episodes/btob_<動画ID>.mp3` に置く（1時間で約29MB。GitHubは1ファイル100MBまで、サイト全体は1GBまでなので、軽くしておく）。
