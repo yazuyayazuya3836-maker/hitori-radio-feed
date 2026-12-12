@@ -9,6 +9,7 @@ GitHub Pages でホスティングしている「BtoB社長ラジオ」の配信
 - **Apple Podcasts（登録済み 2026-08-30・公開済み）**: https://podcasts.apple.com/us/podcast/id6806688752 （番組ID 6806688752）
 - **Amazon Music / Audible（登録済み 2026-08-30・ACTIVE）**: 管理は podcasters.amazon.com
 - **YouTube Music（2026-09-12 方式確定）**: RSS取り込みは音声動画がチャンネルに公開され動画版と重複するため**廃止**。代わりに**実写動画版をStudioのポッドキャスト（再生リスト型）に追加**して配信（新エピソードは動画をポッドキャスト再生リストに入れるだけ）
+- **LISTEN（登録済み 2026-12-12・Verified）**: https://listen.style/p/btob-shacho-radio （個人GmailのGoogleでログイン、@toriya_naohiro）。同じRSSを取り込み、AIで文字起こしして公開する。持ち主の確認用リンク https://listen.style/p/btob-shacho-radio?26trsCPQ を番組説明（episodes.json の channel.description）の最後に入れてあるので消さない
 - **stand.fm（2026-09-12 開設・手動アップ方式）**: チャンネル https://stand.fm/channels/6aa545850ddda09476bb22db （Google連携=hitorishacho777@gmail.com）。**RSS取り込み非対応**のため毎回PCサイトからMP3を直接アップする（下記手順）
 
 ## 配信の仕組み
