@@ -1,6 +1,8 @@
-# ひとり社長ラジオ — Podcast RSS フィード
+# BtoB社長ラジオ（旧称：ひとり社長ラジオ） — Podcast RSS フィード
 
-GitHub Pages でホスティングしている「ひとり社長ラジオ」の配信用リポジトリ。
+GitHub Pages でホスティングしている「BtoB社長ラジオ」の配信用リポジトリ。
+2026-12-12、番組名を「ひとり社長ラジオ」から「BtoB社長ラジオ」に変え、画像をYouTubeのアイコン（cover_btob.jpg）にし、YouTubeの第3〜9回（2026/10〜12のゲスト回）を足した。
+リポジトリ名とフィードのURLは、Spotify・Apple・Amazonに登録済みなので変えない（変えると3つとも届かなくなる）。
 
 - **RSSフィード**: https://yazuyayazuya3836-maker.github.io/hitori-radio-feed/feed.xml
 - **Spotify（登録済み 2026-08-30）**: https://open.spotify.com/show/0p6jqbhvIrGoloGmMtKN4k
@@ -40,7 +42,10 @@ RSSは共通なので、**各サービスに1回フィードURLを登録すれ�
 
 ## エピソード追加手順
 
-1. MP3 を `episodes/epXXX.mp3` として置く（1ファイル100MB未満）
+YouTubeの回を足すときは、YouTubeの音声を 64kbps・モノラル・-16 LUFS のMP3にして `episodes/btob_<動画ID>.mp3` に置く（1時間で約29MB。GitHubは1ファイル100MBまで、サイト全体は1GBまでなので、軽くしておく）。
+説明文はYouTubeの説明欄の頭に1〜2行の紹介を足し、「チャンネル登録はこちら」を「動画版（YouTube）はこちら＋その回のリンク」に置き換える。
+
+1. MP3 を `episodes/` に置く（1ファイル100MB未満。`ep003.mp3` は取り下げた回が使っていたので使わない）
 2. `episodes.json` の `episodes` 配列にエントリを追記
 3. `python3 build_feed.py` で `feed.xml` を再生成
 4. `git add -A && git commit -m "epXXX" && git push` → 数分でPages反映、各プラットフォームが自動取得
@@ -58,5 +63,6 @@ RSSは共通なので、**各サービスに1回フィードURLを登録すれ�
 ## 注意
 
 - このリポジトリは **public**（Podcast配信の性質上、音源・フィードは公開）
-- カバーアートは `cover.jpg`（3000x3000）
+- カバーアートは `cover_btob.jpg`（3000x3000、YouTubeのアイコンの元画像1254x1254を拡大）。古い `cover.jpg`（ひとり社長）は使っていない
+- `python3 build_feed.py` は feed.xml と index.html（番組ページ）の両方を作り直す
 - 連絡先メール（itunes:owner）は episodes.json で管理。Spotify登録時の所有権確認コードはこのメールに届く

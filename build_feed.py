@@ -79,3 +79,50 @@ out = os.path.join(HERE, "feed.xml")
 with open(out, "w", encoding="utf-8") as f:
     f.write(feed)
 print(f"wrote {out} ({len(data['episodes'])} episodes)")
+
+# 番組ページ（index.html）も同じ情報から作り直す。新しい回が上
+links = data.get("links", {})
+link_html = "\n".join(
+    f'  <a href="{escape(url)}">{escape(label)}</a>' for label, url in links.items()
+) + '\n  <a href="feed.xml">RSSフィード</a>'
+ep_html = "\n".join(
+    f"""<div class="ep">
+  <div class="date">第{ep["episode_number"]}回</div>
+  <strong>{escape(ep["title"])}</strong><br>
+  <audio controls preload="none" src="{escape(ep["file"])}" style="width:100%;margin-top:8px;"></audio>
+</div>"""
+    for ep in reversed(data["episodes"])
+)
+image_file = ch["image"].rsplit("/", 1)[-1]
+page = f"""<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(ch["title"])}</title>
+<link rel="alternate" type="application/rss+xml" title="{escape(ch["title"])}" href="{escape(ch["feed_url"])}">
+<style>
+  body {{ font-family: "Hiragino Sans", sans-serif; max-width: 720px; margin: 0 auto; padding: 40px 20px; color: #1a1a1a; background: #fff; }}
+  img.cover {{ width: 240px; height: 240px; border-radius: 16px; display: block; margin-bottom: 24px; }}
+  h1 {{ font-size: 28px; margin: 0 0 8px; }}
+  .author {{ color: #666; margin-bottom: 24px; }}
+  .links a {{ display: inline-block; margin: 0 16px 8px 0; color: #1a73e8; }}
+  .ep {{ border-top: 1px solid #eee; padding: 16px 0; }}
+  .date {{ color: #888; font-size: 13px; margin-bottom: 4px; }}
+</style>
+</head>
+<body>
+<img class="cover" src="{escape(image_file)}" alt="{escape(ch["title"])}">
+<h1>{escape(ch["title"])}</h1>
+<div class="author">{escape(ch["author"])}</div>
+<p>{escape(ch["description"])}</p>
+<div class="links">
+{link_html}
+</div>
+{ep_html}
+</body>
+</html>
+"""
+with open(os.path.join(HERE, "index.html"), "w", encoding="utf-8") as f:
+    f.write(page)
+print("wrote index.html")
