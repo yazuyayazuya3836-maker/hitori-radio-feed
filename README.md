@@ -50,6 +50,14 @@ YouTubeの回を足すときは、YouTubeの音声を 64kbps・モノラル・-1
 3. `python3 build_feed.py` で `feed.xml` を再生成
 4. `git add -A && git commit -m "epXXX" && git push` → 数分でPages反映、各プラットフォームが自動取得
 
+このMac（2026-12〜のAir）からの push は、キーチェーンの github-hitori-radio-feed（GitHubのきめ細かいトークン「BtoB社長ラジオ配信」、このリポジトリだけ・Contents 読み書き、期限 2027-12-12）を使う：
+
+```
+GIT_ASKPASS=~/.local/share/hitori-radio-feed/git-askpass.sh GIT_TERMINAL_PROMPT=0 git -c credential.helper= push origin main
+```
+
+期限が切れたら github.com/settings/personal-access-tokens の「BtoB社長ラジオ配信」で Regenerate し、Chromeの「Copy token」でコピーして `security add-generic-password -U -a yazuyayazuya3836-maker -s github-hitori-radio-feed -w "$(pbpaste)"` で入れ直す（アプリ内ブラウザのコピーはMacのクリップボードに届かない）。
+
 ## stand.fm へのエピソード追加手順（RSS非対応・毎回手動/自動化）
 
 1. 専用Chrome（youtube-unlisted-uploadプロファイル・CDP 9222）で stand.fm にログイン済みであること（Google連携 hitorishacho777@gmail.com）
