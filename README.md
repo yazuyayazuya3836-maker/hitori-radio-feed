@@ -10,7 +10,7 @@ GitHub Pages でホスティングしている「BtoB社長ラジオ」の配信
 - **Amazon Music / Audible（登録済み 2026-08-30・ACTIVE）**: 管理は podcasters.amazon.com
 - **YouTube Music（2026-09-12 方式確定）**: RSS取り込みは音声動画がチャンネルに公開され動画版と重複するため**廃止**。代わりに**実写動画版をStudioのポッドキャスト（再生リスト型）に追加**して配信（新エピソードは動画をポッドキャスト再生リストに入れるだけ）。ポッドキャストは BtoB社長ラジオのチャンネルの「BtoB社長ラジオ」（再生リスト PLL6_WifOTkO0、https://music.youtube.com/playlist?list=PLL6_WifOTkO0 ）。2026-12-13 に名前・説明・正方形の画像（cover_btob.jpg）・言語（日本語）を直した。**RSSフィードには接続しない**
 - **LISTEN（登録済み 2026-12-12・Verified）**: https://listen.style/p/btob-shacho-radio （個人GmailのGoogleでログイン、@toriya_naohiro）。同じRSSを取り込み、AIで文字起こしして公開する。持ち主の確認用リンク https://listen.style/p/btob-shacho-radio?26trsCPQ を番組説明（episodes.json の channel.description）の最後に入れてあるので消さない
-- **stand.fm（2026-09-12 開設・手動アップ方式）**: チャンネル https://stand.fm/channels/6aa545850ddda09476bb22db （Google連携=hitorishacho777@gmail.com）。**RSS取り込み非対応**のため毎回PCサイトからMP3を直接アップする（下記手順）。2026-12-13 に第3〜9回を上げた（チャンネル名・アイコンはスマホで変える）
+- **stand.fm（2026-09-12 開設・手動アップ方式）**: チャンネル https://stand.fm/channels/6aa545850ddda09476bb22db （Google連携=hitorishacho777@gmail.com）。**RSS取り込み非対応**のため毎回PCサイトからMP3を直接アップする（下記手順）。2026-12-13 に第3〜9回を上げ、名前・アイコンもBtoB社長ラジオに変えた。**これより新しい回は上げない**（2026-12-13、鳥屋さん。パソコンで完結しないため。受託の配信先にも入れない）
 
 ## 配信の仕組み
 
@@ -63,7 +63,7 @@ GIT_ASKPASS=~/.local/share/hitori-radio-feed/git-askpass.sh GIT_TERMINAL_PROMPT=
 
 期限が切れたら github.com/settings/personal-access-tokens の「BtoB社長ラジオ配信」で Regenerate し、Chromeの「Copy token」でコピーして `security add-generic-password -U -a yazuyayazuya3836-maker -s github-hitori-radio-feed -w "$(pbpaste)"` で入れ直す（アプリ内ブラウザのコピーはMacのクリップボードに届かない）。
 
-## stand.fm へのエピソード追加手順（RSS非対応・毎回手で上げる）
+## stand.fm へのエピソード追加手順（2026-12-13 以降は上げない。記録として残す）
 
 2026-12-13 に、ゲスト7回（第3〜9回）をこの手順で上げた（放送ID 6b1de995…・6b1dea50…・6b1deabb…・6b1deb16…・6b1deb65…・6b1debbe…・6b1dec11…）。
 
