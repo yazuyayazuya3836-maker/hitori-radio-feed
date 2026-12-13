@@ -8,7 +8,7 @@ GitHub Pages でホスティングしている「BtoB社長ラジオ」の配信
 - **Spotify（登録済み 2026-08-30）**: https://open.spotify.com/show/0p6jqbhvIrGoloGmMtKN4k
 - **Apple Podcasts（登録済み 2026-08-30・公開済み）**: https://podcasts.apple.com/us/podcast/id6806688752 （番組ID 6806688752）
 - **Amazon Music / Audible（登録済み 2026-08-30・ACTIVE）**: 管理は podcasters.amazon.com
-- **YouTube Music（2026-09-12 方式確定）**: RSS取り込みは音声動画がチャンネルに公開され動画版と重複するため**廃止**。代わりに**実写動画版をStudioのポッドキャスト（再生リスト型）に追加**して配信（新エピソードは動画をポッドキャスト再生リストに入れるだけ）
+- **YouTube Music（2026-09-12 方式確定）**: RSS取り込みは音声動画がチャンネルに公開され動画版と重複するため**廃止**。代わりに**実写動画版をStudioのポッドキャスト（再生リスト型）に追加**して配信（新エピソードは動画をポッドキャスト再生リストに入れるだけ）。ポッドキャストは BtoB社長ラジオのチャンネルの「BtoB社長ラジオ」（再生リスト PLL6_WifOTkO0、https://music.youtube.com/playlist?list=PLL6_WifOTkO0 ）。2026-12-13 に名前・説明・正方形の画像（cover_btob.jpg）・言語（日本語）を直した。**RSSフィードには接続しない**
 - **LISTEN（登録済み 2026-12-12・Verified）**: https://listen.style/p/btob-shacho-radio （個人GmailのGoogleでログイン、@toriya_naohiro）。同じRSSを取り込み、AIで文字起こしして公開する。持ち主の確認用リンク https://listen.style/p/btob-shacho-radio?26trsCPQ を番組説明（episodes.json の channel.description）の最後に入れてあるので消さない
 - **stand.fm（2026-09-12 開設・手動アップ方式）**: チャンネル https://stand.fm/channels/6aa545850ddda09476bb22db （Google連携=hitorishacho777@gmail.com）。**RSS取り込み非対応**のため毎回PCサイトからMP3を直接アップする（下記手順）
 
@@ -38,7 +38,7 @@ RSSは共通なので、**各サービスに1回フィードURLを登録すれ�
 
 - ~~Apple Podcasts~~: 登録済み。管理は podcastsconnect.apple.com（Apple ID=yazuyayazuya3836@gmail.com）
 - ~~Amazon Music / Audible~~: 登録済み。※確認メールはGmailのリンク保護が先にトークンを踏んで自動完了することがある（「already claimed」表示=成功）
-- **YouTube Music**: YouTube Studioの「ポッドキャスト」タブ → RSS取り込み（既存のひとり社長ラジオchに紐付け可）
+- ~~YouTube Music~~: 済み（上の「YouTube Music」。RSS取り込みは使わない）
 - 上記に登録すると Podcast Index 系の小さいアプリ（Overcast, Pocket Casts等）にも波及する
 
 ## 自動の配信（2026-12-12〜）
