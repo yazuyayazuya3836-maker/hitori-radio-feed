@@ -10,7 +10,7 @@ GitHub Pages でホスティングしている「BtoB社長ラジオ」の配信
 - **Amazon Music / Audible（登録済み 2026-08-30・ACTIVE）**: 管理は podcasters.amazon.com
 - **YouTube Music（2026-09-12 方式確定）**: RSS取り込みは音声動画がチャンネルに公開され動画版と重複するため**廃止**。代わりに**実写動画版をStudioのポッドキャスト（再生リスト型）に追加**して配信（新エピソードは動画をポッドキャスト再生リストに入れるだけ）。ポッドキャストは BtoB社長ラジオのチャンネルの「BtoB社長ラジオ」（再生リスト PLL6_WifOTkO0、https://music.youtube.com/playlist?list=PLL6_WifOTkO0 ）。2026-12-13 に名前・説明・正方形の画像（cover_btob.jpg）・言語（日本語）を直した。**RSSフィードには接続しない**
 - **LISTEN（登録済み 2026-12-12・Verified）**: https://listen.style/p/btob-shacho-radio （個人GmailのGoogleでログイン、@toriya_naohiro）。同じRSSを取り込み、AIで文字起こしして公開する。持ち主の確認用リンク https://listen.style/p/btob-shacho-radio?26trsCPQ を番組説明（episodes.json の channel.description）の最後に入れてあるので消さない
-- **stand.fm（2026-09-12 開設・手動アップ方式）**: チャンネル https://stand.fm/channels/6aa545850ddda09476bb22db （Google連携=hitorishacho777@gmail.com）。**RSS取り込み非対応**のため毎回PCサイトからMP3を直接アップする（下記手順）
+- **stand.fm（2026-09-12 開設・手動アップ方式）**: チャンネル https://stand.fm/channels/6aa545850ddda09476bb22db （Google連携=hitorishacho777@gmail.com）。**RSS取り込み非対応**のため毎回PCサイトからMP3を直接アップする（下記手順）。2026-12-13 に第3〜9回を上げた（チャンネル名・アイコンはスマホで変える）
 
 ## 配信の仕組み
 
@@ -63,15 +63,17 @@ GIT_ASKPASS=~/.local/share/hitori-radio-feed/git-askpass.sh GIT_TERMINAL_PROMPT=
 
 期限が切れたら github.com/settings/personal-access-tokens の「BtoB社長ラジオ配信」で Regenerate し、Chromeの「Copy token」でコピーして `security add-generic-password -U -a yazuyayazuya3836-maker -s github-hitori-radio-feed -w "$(pbpaste)"` で入れ直す（アプリ内ブラウザのコピーはMacのクリップボードに届かない）。
 
-## stand.fm へのエピソード追加手順（RSS非対応・毎回手動/自動化）
+## stand.fm へのエピソード追加手順（RSS非対応・毎回手で上げる）
 
-1. 専用Chrome（youtube-unlisted-uploadプロファイル・CDP 9222）で stand.fm にログイン済みであること（Google連携 hitorishacho777@gmail.com）
-2. https://stand.fm/episodes/new を開く（フォーム描画を待つ: `input[placeholder=タイトルを入力]` が出るまで）
-3. 音源とサムネは **生CDPの DOM.setFileInputFiles** で投入（PlaywrightのsetInputFilesは50MB超を転送できない）。file input[0]=音源mp3、[1]=放送画像（cover.jpg）
-4. タイトル（**40字以内**）・説明（2500字以内・LINE+YouTubeリンク+ハッシュタグ）・公開範囲=全体に公開・カテゴリ=ビジネス・露骨な表現を含まない → 投稿する
-5. 「音声と画像をアップロード中」→「放送の公開処理中」→ 完了で `/episodes/<id>` に遷移。**初回投稿は「エラーが発生しました」が出ることがある→閉じる→再度「投稿する」で通る**
-6. アップロード中は専用Chromeを閉じないこと（閉じると中断される）
-- チャンネル名/アイコン/プロフィールの編集は**スマホアプリのみ**（PCサイトのアカウント設定にはSNS連携等しかない）
+2026-12-13 に、ゲスト7回（第3〜9回）をこの手順で上げた（放送ID 6b1de995…・6b1dea50…・6b1deabb…・6b1deb16…・6b1deb65…・6b1debbe…・6b1dec11…）。
+
+1. Chrome（Claude in Chrome）で stand.fm に「Googleでログイン」→ **hitorishacho777@gmail.com**。個人Gmail（yazuyayazuya3836）で入ると放送0本の別アカウント「bass」になるので使わない。アカウント設定（/account）の「Google連携」で、どのアドレスで入っているか確かめる
+2. https://stand.fm/episodes/new を開き、ファイル入力が2つ出るまで待つ
+3. ページ内JSで github.io のMP3（episodes/btob_<動画ID>.mp3）と cover_btob.jpg を fetch し（GitHub Pages は CORS が *）、DataTransfer で input[type=file] の [0]=音源・[1]=放送画像に入れて change を発火
+4. タイトル（**40字以内**。YouTubeのタイトルは長いので短く書き直す）・説明（episodes.json の description＋「#BtoB社長ラジオ #経営 #社長 #起業」、2500字以内）を、React向けに value のセッターで入れて input イベント
+5. 公開範囲・カテゴリ・露骨な表現は react-select。placeholder「選択してください」の control に mousedown → 選択肢（div[class*=-option]）を click で「全体に公開」「ビジネス」「露骨な表現を含まない」。BGMは選ばない。AI記事化も使わない
+6. 収録時間が動画の長さと合うかを見て「投稿する」。「音声と画像をアップロード中」→「放送の公開処理中」→ /episodes/<id> に移れば完了（1本30秒〜1分半）。アップロード中はタブを閉じない
+- チャンネル名/アイコン/説明の編集は**スマホアプリのみ**（2026-12-13 にもPCに編集画面が無いことを確認）。名前は「BtoB社長ラジオ」、画像は cover_btob.jpg
 
 ## 注意
 
